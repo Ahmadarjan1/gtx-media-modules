@@ -11348,6 +11348,9 @@ static int vh265_clear_mmu_config(struct hevc_state_s *hevc)
 				hevc->swap_size, hevc->mc_cpu_addr,
 				hevc->mc_dma_handle);
 				hevc->mc_cpu_addr = NULL;
+				/* The swap ucode is reloaded below only when swap_size is 0:
+				 * clear it with the buffer, else memcpy() writes to NULL. */
+				hevc->swap_size = 0;
 		}
 	}
 #endif
